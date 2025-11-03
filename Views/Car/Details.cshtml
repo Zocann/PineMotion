@@ -1,0 +1,65 @@
+@using PinyaProject.Helpers
+@using PinyaProject.Models.Partial
+@model PinyaProject.Models.Car
+@{
+    ViewData["Title"] = "Car details";
+    var car = Model;
+}
+<div>
+    <div class="d-flex justify-content-center mb-5">
+        <h2 style="opacity: 0.75">
+            DETAILY
+        </h2>
+    </div>
+    <div class="d-flex flex-column flex-lg-row">
+        <div class="d-flex flex-column mb-5" style="flex: 1;">
+            <div class="d-flex flex-column align-items-center">
+                <div class="mb-3">
+                    <h2>@car.Spz</h2>
+                </div>
+                <div class="mb-3">
+                    <h3>
+                        @car.Brand @car.Model
+                    </h3>
+                </div>
+                <div class="mb-3">
+                    <h3>
+                        @car.Price Kč
+                    </h3>
+                </div>
+
+                @if (!string.IsNullOrEmpty(car.Comment))
+                {
+                    <div class="d-flex flex-row mb-5">
+                        <div class="d-flex justify-content-around">
+                            <p style="opacity: 0.75">
+                                @car.Comment
+                            </p>
+                        </div>
+                    </div>
+                }
+            </div>
+
+            <div class="d-flex flex-row flex-wrap gap-5 justify-content-center">
+                <div>
+                    <a class="btn btn-orange" asp-action="Update" asp-route-id="@car.Id">Upravit</a>
+                </div>
+                <div>
+                    <a class="btn btn-outline-danger" asp-action="Delete" asp-route-id="@car.Id">Smazat</a>
+                </div>
+            </div>
+
+        </div>
+        <ul class="list-group list-group-flush"  style="flex: 1;">
+            <div class="d-flex flex-column">
+                @await Html.PartialAsync("_Partial/_PartialCarDetails", new CarDetailsRecord("Výrobce", car.Manufacturer))
+                @await Html.PartialAsync("_Partial/_PartialCarDetails", new CarDetailsRecord("Palivo", EnumUtility.GetDisplayNameOrEnumName(car.Fuel)))
+                @await Html.PartialAsync("_Partial/_PartialCarDetails", new CarDetailsRecord("Karosérie", @EnumUtility.GetDisplayNameOrEnumName(car.Body)))
+                @await Html.PartialAsync("_Partial/_PartialCarDetails", new CarDetailsRecord("Technický stav", @EnumUtility.GetDisplayNameOrEnumName(car.Condition)))
+                @await Html.PartialAsync("_Partial/_PartialCarDetails", new CarDetailsRecord("Rok výroby", car.YearOfManufacture.ToString()))
+                @await Html.PartialAsync("_Partial/_PartialCarDetails", new CarDetailsRecord("V bazaru od", car.DateOfStorage.ToString("d")))
+                @await Html.PartialAsync("_Partial/_PartialCarDetails", new CarDetailsRecord("Stav tachometru", car.TachometerStatus.ToString()))
+            </div>
+        </ul>
+    </div>
+</div>

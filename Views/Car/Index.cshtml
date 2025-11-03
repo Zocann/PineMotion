@@ -1,0 +1,141 @@
+@using Microsoft.AspNetCore.Mvc.TagHelpers
+@using PinyaProject.Helpers
+@using PinyaProject.Models.Enums
+@using PinyaProject.Models.Partial
+@model IEnumerable<PinyaProject.Models.Car>
+@{
+    ViewData["Title"] = "Cars";
+    var cars = Model.ToList();
+}
+
+<div class="d-flex justify-content-center mb-5">
+    <h2 style="opacity: 0.75">
+        VÝPIS VOZIDEL
+    </h2>
+</div>
+
+<div>
+    <div class="d-flex justify-content-center mb-2">
+        <h4 style="opacity: 0.5">
+            FILTR VOZIDEL
+        </h4>
+    </div>
+    @*FILTER*@
+    <form asp-action="FilterIndex" asp-controller="Car" method="post">
+        <div
+            class="d-flex flex-column flex-md-row mb-3 w-100 gap-2 flex-wrap w-100 align-items-md-center justify-content-evenly">
+
+            @*Rok výroby*@
+            <div class="form-floating mb-3 col-md-2">
+                <input type="number" aria-label="YearOfManufacture" class="form-control" name="YearOfManufacture"
+                       id="YearOfManufacture" min="1950" max="@DateTime.UtcNow.Year">
+                <label for="YearOfManufacture">Rok výroby od</label>
+            </div>
+
+            @*Stav tachometru*@
+            <div class="form-floating mb-3 col-md-2">
+                <input type="number" aria-label="TachometerStatus" class="form-control" name="TachometerStatus"
+                       id="TachometerStatus" min="0">
+                <label for="TachometerStatus">Stav tachometru do</label>
+            </div>
+
+            @*Palivo*@
+            <div class="form-floating mb-3 col-md-2">
+                <select class="form-select" aria-label="Fuel" name="fuel" id="Fuel">
+                    <option value="All">Všechny</option>
+                    @foreach (var fuel in EnumUtility.GetValues<CarFuel>())
+                    {
+                        <option value="@fuel">@EnumUtility.GetDisplayNameOrEnumName(fuel)</option>
+                    }
+                </select>
+                <label for="Fuel">Palivo</label>
+            </div>
+
+
+            @*Technický stav*@
+            <div class="form-floating mb-3 col-md-2">
+                <select class="form-select" aria-label="condition" name="Condition" id="condition">
+                    <option value="All">Všechny</option>
+                    @foreach (var condition in EnumUtility.GetValues<CarCondition>())
+                    {
+                        <option value="@condition">@EnumUtility.GetDisplayNameOrEnumName(condition)</option>
+                    }
+                </select>
+                <label for="condition">Technický stav</label>
+            </div>
+
+            @*Karosérie*@
+            <div class="form-floating mb-3 col-md-2">
+                <select class="form-select" aria-label="body" name="Body" id="body">
+                    <option value="All">Všechny</option>
+                    @foreach (var body in EnumUtility.GetValues<CarBody>())
+                    {
+                        <option value="@body">@EnumUtility.GetDisplayNameOrEnumName(body)</option>
+                    }
+                </select>
+                <label for="body">Karosérie</label>
+            </div>
+
+            <div>
+                <button class="btn btn-orange" type="submit">Filtrovat</button>
+            </div>
+        </div>
+
+    </form>
+</div>
+
+@if (cars.Any())
+{
+    <div class="w-100 table-responsive">
+        <table class="table table-striped w-100">
+
+            @*Table head*@
+            <thead>
+            <tr>
+                <th scope="col">Značka</th>
+                <th scope="col">Model</th>
+                <th scope="col">Cena</th>
+                <th scope="col">SPZ</th>
+                <th scope="col">Karosérie</th>
+                <th scope="col">Palivo</th>
+                <th scope="col">Technický stav</th>
+                <th scope="col">Výrobce</th>
+                <th scope="col">Stav tachometru</th>
+                <th scope="col">Rok výroby</th>
+                <th scope="col">V bazaru od</th>
+                <th></th>
+            </tr>
+            </thead>
+            <tbody class="table-group-divider">
+            @foreach (var car in cars)
+            {
+                <tr>
+                    <th scope="row">@car.Brand</th>
+                    <th scope="row">@car.Model</th>
+                    <td>@car.Price Kč</td>
+                    <td>@car.Spz</td>
+                    <td>@EnumUtility.GetDisplayNameOrEnumName(car.Body)</td>
+                    <td>@EnumUtility.GetDisplayNameOrEnumName(car.Fuel)</td>
+                    <td>@EnumUtility.GetDisplayNameOrEnumName(car.Condition)</td>
+                    <td>@car.Manufacturer</td>
+                    <td>@car.TachometerStatus</td>
+                    <td>@car.YearOfManufacture</td>
+                    <td>@car.DateOfStorage.ToString("d")</td>
+                    <td>
+                        <a class="link link-orange" asp-action="Details" asp-route-id="@car.Id">Detail</a>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+}
+else
+{
+    <div class="d-flex justify-content-center mt-2">
+        <h4 style="opacity: 0.5">Databáze neobsahuje žádné záznamy shodující se se zadaným filtrem.</h4>
+    </div>
+}
+
+
+

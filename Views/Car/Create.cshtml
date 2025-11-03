@@ -1,0 +1,87 @@
+@using PinyaProject.Helpers
+@using PinyaProject.Models.Enums
+@using PinyaProject.Models.Partial
+@{
+    ViewData["Title"] = "Add car";
+}
+
+<div class="d-flex justify-content-center mb-5">
+    <h2 style="opacity: 0.75">
+        PŘIDAT VOZIDLO
+    </h2>
+</div>
+<div class="d-flex">
+    <div style="flex: 1;">
+        <form asp-action="Post" asp-controller="Car" method="post">
+            <input type="hidden" name="id" value="0">
+            <div class="d-flex flex-column flex-md-row flex-wrap mb-3 gap-md-2">
+                
+                <div class="form-floating mb-3 col-md-5">
+                    <input type="text" aria-label="Spz" class="form-control" name="Spz" id="Spz" minlength="7" maxlength="9" required>
+                    <label for="Spz">SPZ</label>
+                    <p id="spzFeedback"></p>
+                </div>
+
+                @* Partial classical input *@
+                @await Html.PartialAsync("_Partial/_PartialCreateCar", new CarCreateRecord("Značka", "text", "Brand", "minlength=3 maxlength=20 required"))
+                @await Html.PartialAsync("_Partial/_PartialCreateCar", new CarCreateRecord("Model", "text", "Model", "minlength=3 maxlength=20 required"))
+                @await Html.PartialAsync("_Partial/_PartialCreateCar", new CarCreateRecord("Výrobce", "text", "Manufacturer", "minlength=3 maxlength=20 required"))
+                @await Html.PartialAsync("_Partial/_PartialCreateCar", new CarCreateRecord("Cena v Kč", "number", "Price", "min=0 required"))
+                @await Html.PartialAsync("_Partial/_PartialCreateCar", new CarCreateRecord("Stav tachometru", "number", "TachometerStatus", "min=0 required"))
+                @await Html.PartialAsync("_Partial/_PartialCreateCar", new CarCreateRecord("Rok výroby", "number", "YearOfManufacture", $"min=1950 max={DateTime.UtcNow.Year} required"))
+                @await Html.PartialAsync("_Partial/_PartialCreateCar", new CarCreateRecord("V bazaru od", "date", "DateOfStorage", $"min=2000-01-01 max={DateTime.UtcNow:yyyy-MM-dd} required"))
+
+
+                @* SELECT INPUTS *@
+                @*Palivo*@
+                <div class="form-floating mb-3 col-md-5">
+                    <select class="form-select" aria-label="Fuel" name="fuel" id="Fuel" required>
+                        @foreach (var fuel in EnumUtility.GetValues<CarFuel>())
+                        {
+                            <option value="@fuel">@EnumUtility.GetDisplayNameOrEnumName(fuel)</option>
+                        }
+                    </select>
+                    <label for="Fuel">Palivo</label>
+                </div>
+            
+            
+                @*Technický stav*@
+                <div class="form-floating mb-3 col-md-5">
+                    <select class="form-select" aria-label="condition" name="Condition" id="condition" required>
+                        @foreach (var condition in EnumUtility.GetValues<CarCondition>())
+                        {
+                            <option value="@condition">@EnumUtility.GetDisplayNameOrEnumName(condition)</option>
+                        }
+                    </select>
+                    <label for="condition">Technický stav</label>
+                </div>
+            
+                @*Karosérie*@
+                <div class="form-floating mb-3 col-md-5">
+                    <select class="form-select" aria-label="body" name="Body" id="body" required>
+                        @foreach (var body in EnumUtility.GetValues<CarBody>())
+                        {
+                            <option value="@body">@EnumUtility.GetDisplayNameOrEnumName(body)</option>
+                        }
+                    </select>
+                    <label for="body">Karosérie</label>
+                </div>
+
+                @*Poznámka*@
+                <div class="form-floating mb-3 col-md-10">
+                    <textarea class="w-100 form-control" id="comment" name="Comment" style="height: 20vh;"></textarea>
+                    <label for="comment">Poznámka</label>
+                </div>
+            </div>
+            <div>
+                <button class="w-25 btn btn-orange" type="submit" id="formSubmit">Odeslat</button>
+            </div>
+        </form>
+    </div>
+    <div class="d-none d-md-block" style="flex: 1;">
+
+    </div>
+</div>
+
+<script src="~/js/FormValidation.js"></script>
+

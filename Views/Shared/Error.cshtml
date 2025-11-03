@@ -1,0 +1,16 @@
+﻿@using PinyaProject.Services
+@model PinyaProject.Models.Enums.ServiceResultError
+@{
+    ViewData["Title"] = "Error";
+}
+
+<h1 class="text-danger">Chyba.</h1>
+<h2 class="text-danger">Během vašeho požadavku nastala chyba</h2>
+
+<h3>Zpráva:</h3>
+<p>
+    <strong>@ErrorHandlerService.ErrorMessage(Model)</strong>
+</p>
+<p>
+    Omlouváme se. Zkuste svůj požadavek zopakovat později.
+</p>

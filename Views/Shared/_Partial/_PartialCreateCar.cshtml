@@ -1,0 +1,7 @@
+@model PinyaProject.Models.Partial.CarCreateRecord
+
+<div class="form-floating mb-3 col-md-5">
+    <input type="@Model.Type" aria-label="@Model.Name" class="form-control" name="@Model.Name" id="@Model.Name" @Model.Attributes>
+    <label for="@Model.Name">@Model.Description</label>
+</div>
+

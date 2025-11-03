@@ -1,0 +1,24 @@
+.btn-orange
+{
+    border-color: #F25612;
+    color: #F25612;
+    background-color: transparent;
+}
+
+.btn-orange:hover
+{
+    background-color: #F25612;
+    color: white;
+}
+
+.link-orange
+{
+    color: #F25612;
+    opacity: 0.5;
+    text-decoration: none;
+}
+
+.link-orange:hover
+{
+    opacity: 1;
+}
